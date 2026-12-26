@@ -1,0 +1,39 @@
+module
+
+public import ConvexUnfolding.Polyhedron.MacroRawData
+public import ConvexUnfolding.Polyhedron.Seed.MacroRawFast
+
+/-! Copyright (c) 2026 Robert D. Barish. Apache-2.0.
+Kernel-checked integer arithmetic for literal macro block 14. -/
+
+@[expose] public section
+namespace ConvexUnfolding.SectionC.MacroRawBlock14
+open ConvexUnfolding.SectionC.RawCircuitTrace
+open ConvexUnfolding.SectionC.CircuitProgram
+open ConvexUnfolding.SectionC.MacroCircuitData
+open ConvexUnfolding.SectionC.MacroRawData
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+
+theorem raw_split : rawAll = rawPrefix14 ++ rawBlock14 ++ (rawBlock15 ++ rawBlock16 ++ rawBlock17 ++ rawBlock18 ++ rawBlock19 ++ rawBlock20 ++ rawBlock21 ++ rawBlock22 ++ rawBlock23 ++ rawBlock24 ++ rawBlock25 ++ rawBlock26 ++ rawBlock27 ++ rawBlock28 ++ rawBlock29 ++ rawBlock30 ++ rawBlock31 ++ rawBlock32 ++ rawBlock33 ++ rawBlock34 ++ rawBlock35 ++ rawBlock36 ++ rawBlock37 ++ rawBlock38 ++ rawBlock39 ++ rawBlock40 ++ rawBlock41 ++ rawBlock42 ++ rawBlock43 ++ rawBlock44 ++ rawBlock45 ++ rawBlock46 ++ rawBlock47 ++ rawBlock48 ++ rawBlock49 ++ rawBlock50) := by
+  simp only [rawAll, rawPrefix15, rawPrefix16, rawPrefix17, rawPrefix18, rawPrefix19, rawPrefix20, rawPrefix21, rawPrefix22, rawPrefix23, rawPrefix24, rawPrefix25, rawPrefix26, rawPrefix27, rawPrefix28, rawPrefix29, rawPrefix30, rawPrefix31, rawPrefix32, rawPrefix33, rawPrefix34, rawPrefix35, rawPrefix36, rawPrefix37, rawPrefix38, rawPrefix39, rawPrefix40, rawPrefix41, rawPrefix42, rawPrefix43, rawPrefix44, rawPrefix45, rawPrefix46, rawPrefix47, rawPrefix48, rawPrefix49, rawPrefix50, rawPrefix51, List.append_assoc]
+
+theorem block_checked : checkRawTrace rawPrefix14 programBlock14 rawBlock14=true := by
+  rw [← checkRawTraceT_eq _ _ _ _ raw_split]
+  simp only [rawPrefix14, rawPrefix13, rawPrefix12, rawPrefix11, rawPrefix10, rawPrefix9, rawPrefix8, rawPrefix7, rawPrefix6, rawPrefix5, rawPrefix4, rawPrefix3, rawPrefix2, rawPrefix1, rawPrefix0, List.length_append, List.length_nil]
+  decide +kernel
+
+theorem prefix_valid_checked :
+    rawPrefix14.all (fun j => decide (j.base.den≠0 ∧ j.deriv.den≠0))=true :=
+  prefix_valid_of _ _ (by rw [raw_split, List.append_assoc])
+
+theorem block_run : jetRun tracePrefix14 programBlock14=some tracePrefix15 := by
+  have hv : ∀ j, j∈rawPrefix14 → j.Valid := by
+    intro j hj
+    change j.base.den≠0 ∧ j.deriv.den≠0
+    exact _root_.of_decide_eq_true ((List.all_eq_true.mp prefix_valid_checked) j hj)
+  have h := rawTrace_sound rawPrefix14 programBlock14 rawBlock14 hv block_checked
+  rw [rawPrefix_value14,List.map_append,rawPrefix_value14,rawBlock_value14] at h
+  exact h
+
+end ConvexUnfolding.SectionC.MacroRawBlock14

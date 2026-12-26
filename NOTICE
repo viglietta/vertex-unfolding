@@ -1,0 +1,25 @@
+Vertex unfolding of polyhedra with convex faces is ∃ℝ-complete
+Giovanni Viglietta
+
+The licenses listed below apply to the respective third-party materials.
+No license is granted here for the author’s original contributions.
+
+Vendor/ConvexUnfolding and Vendor/Complexity contain the required Lean modules from Robert D.
+Barish's Convex-Polyhedron-Edge-Unfolding-Complexity, revision
+677dfa5392cb638bca0f3b88beebcb65cc6cf3a5.
+https://github.com/RBarish-UTokyo/Convex-Polyhedron-Edge-Unfolding-Complexity
+
+Copyright (c) 2026 Robert D. Barish.
+Distributed under the Apache License, Version 2.0, included in
+licenses/LICENSE-Barish.
+
+Bridge/BoxController.lean, Bridge/BoxSimulation.lean and
+Bridge/GuardedMacros.lean adapt Barish's stack-machine proofs from
+Vendor/Complexity/StackCompiler.lean,
+Vendor/Complexity/StackPop.lean and
+Vendor/Complexity/StackSimulation.lean.
+
+Vendor/ConvexUnfolding/Nets/Registered/RegTools.lean is used in part.
+
+The remaining third-party modules retain their copyright notices.
+Their licenses are included in the licenses directory.

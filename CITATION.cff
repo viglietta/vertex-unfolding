@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the formal proof and include its release URL."
+title: "Vertex unfolding of polyhedra with convex faces is ∃ℝ-complete"
+type: software
+authors:
+  - family-names: "Viglietta"
+    given-names: "Giovanni"
+repository-code: "https://github.com/viglietta/vertex-unfolding"
+url: "https://github.com/viglietta/vertex-unfolding/releases/tag/proof"
+abstract: >-
+  We construct topologically convex polyhedra with strictly convex faces
+  that require a linear number of pieces for vertex unfolding. Deciding
+  whether a single piece suffices is ∃ℝ-complete for all 64 variants,
+  even with at most 12 sides per face and at most 25 faces per vertex.
+  A single reduction works for all 64 variants.
+keywords:
+  - polyhedra
+  - vertex unfolding
+  - convex faces
+  - computational geometry
+  - existential theory of the reals
+  - Lean 4
